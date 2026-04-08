@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game - HTML5 Canvas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐍</text></svg>">
+    <meta name="description" content="A classic Snake game built with HTML5 Canvas, ES6+ JavaScript, and modern CSS.">
+    <meta name="keywords" content="snake game, html5 canvas, javascript game, classic game">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-snake"></i> Classic Snake Game</h1>
+            <p class="subtitle">Eat the food, grow longer, avoid collisions!</p>
+        </header>
+
+        <main>
+            <div class="game-area">
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="score-label">Score</span>
+                        <span id="score" class="score-value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">High Score</span>
+                        <span id="high-score" class="score-value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Speed</span>
+                        <span id="speed" class="score-value">Normal</span>
+                    </div>
+                </div>
+
+                <div class="game-container">
+                    <canvas id="game-canvas" width="600" height="400"></canvas>
+                    <div class="controls-info">
+                        <p><i class="fas fa-arrow-up"></i> <i class="fas fa-arrow-down"></i> <i class="fas fa-arrow-left"></i> <i class="fas fa-arrow-right"></i> Use arrow keys to move</p>
+                        <p><i class="fas fa-space-shuttle"></i> Press SPACE to pause/resume</p>
+                        <p><i class="fas fa-mobile-alt"></i> Swipe on mobile devices</p>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <button id="start-btn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Game
+                    </button>
+                    <button id="pause-btn" class="btn btn-secondary" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button id="reset-btn" class="btn btn-danger">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                    <div class="speed-controls">
+                        <button id="slow-btn" class="btn-speed">
+                            <i class="fas fa-tachometer-alt-slow"></i> Slow
+                        </button>
+                        <button id="normal-btn" class="btn-speed active">
+                            <i class="fas fa-tachometer-alt"></i> Normal
+                        </button>
+                        <button id="fast-btn" class="btn-speed">
+                            <i class="fas fa-tachometer-alt-fast"></i> Fast
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h2><i class="fas fa-info-circle"></i> How to Play</h2>
+                <ul>
+                    <li><strong>Objective:</strong> Control the snake to eat the red food. Each food increases your score and makes the snake longer.</li>
+                    <li><strong>Controls:</strong> Use arrow keys (↑, ↓, ←, →) to change the snake's direction.</li>
+                    <li><strong>Mobile:</strong> Swipe in any direction to control the snake.</li>
+                    <li><strong>Game Over:</strong> The game ends if the snake hits the wall or its own body.</li>
+                    <li><strong>Pause/Resume:</strong> Press SPACE or the pause button to pause/resume the game.</li>
+                    <li><strong>Speed:</strong> Adjust game speed using the speed buttons for different challenge levels.</li>
+                    <li><strong>Special Food:</strong> Golden food gives extra points!</li>
+                </ul>
+            </div>
+
+            <div class="game-info">
+                <h2><i class="fas fa-code"></i> About This Game</h2>
+                <p>This Snake game is built with modern web technologies:</p>
+                <ul>
+                    <li><strong>HTML5 Canvas</strong> for smooth graphics rendering</li>
+                    <li><strong>ES6+ JavaScript</strong> with modular class-based architecture</li>
+                    <li><strong>CSS3</strong> with responsive design and modern effects</li>
+                    <li><strong>No frameworks</strong> - pure vanilla JavaScript</li>
+                    <li><strong>Optimized performance</strong> with requestAnimationFrame and double buffering</li>
+                    <li><strong>Touch support</strong> for mobile devices</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>Created with <i class="fas fa-heart"></i> using HTML5 Canvas, ES6+ JavaScript & CSS3</p>
+            <p class="footer-links">
+                <a href="https://github.com" target="_blank" rel="noopener"><i class="fab fa-github"></i> Source Code</a>
+                <span class="separator">•</span>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener"><i class="fas fa-book"></i> Canvas API Docs</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- 模块化JavaScript -->
+    <script type="module" src="js/main.js"></script>
+
+    <!-- 旧版浏览器回退 -->
+    <script>
+        // 检查模块支持
+        if (!('noModule' in HTMLScriptElement.prototype)) {
+            document.write('<p class="browser-warning">Your browser does not support ES6 modules. Please update to a modern browser.</p>');
+        }
+    </script>
+</body>
+</html>

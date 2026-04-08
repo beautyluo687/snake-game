@@ -1,0 +1,602 @@
+/*
+ * 贪吃蛇游戏样式
+ * 使用CSS变量和现代CSS特性
+ */
+
+/* CSS变量定义 */
+:root {
+    /* 颜色变量 */
+    --color-primary: #00ff88;
+    --color-secondary: #ff416c;
+    --color-accent: #0093e9;
+    --color-background: #0d1117;
+    --color-surface: rgba(255, 255, 255, 0.05);
+    --color-surface-dark: rgba(0, 0, 0, 0.3);
+    --color-text: #ffffff;
+    --color-text-secondary: #a0a0c0;
+    --color-border: rgba(255, 255, 255, 0.1);
+
+    /* 渐变 */
+    --gradient-primary: linear-gradient(90deg, #00dbde, #0093e9);
+    --gradient-secondary: linear-gradient(90deg, #ff7e5f, #feb47b);
+    --gradient-danger: linear-gradient(90deg, #ff416c, #ff4b2b);
+    --gradient-background: linear-gradient(135deg, #1a1a2e, #16213e);
+    --gradient-header: linear-gradient(90deg, #00dbde, #fc00ff);
+
+    /* 尺寸变量 */
+    --border-radius-lg: 20px;
+    --border-radius-md: 15px;
+    --border-radius-sm: 10px;
+    --border-radius-xs: 8px;
+    --border-radius-circle: 50px;
+
+    /* 阴影 */
+    --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.5);
+    --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.3);
+    --shadow-glow-primary: 0 0 10px rgba(0, 255, 136, 0.5);
+    --shadow-glow-accent: 0 10px 20px rgba(0, 147, 233, 0.4);
+
+    /* 间距 */
+    --spacing-xs: 5px;
+    --spacing-sm: 10px;
+    --spacing-md: 20px;
+    --spacing-lg: 30px;
+    --spacing-xl: 40px;
+
+    /* 字体大小 */
+    --font-size-xs: 0.875rem;
+    --font-size-sm: 1rem;
+    --font-size-md: 1.2rem;
+    --font-size-lg: 1.8rem;
+    --font-size-xl: 2.5rem;
+    --font-size-xxl: 2.8rem;
+
+    /* 过渡 */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* 基础重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: var(--gradient-background);
+    color: var(--color-text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-md);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+    background: var(--color-surface);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-border);
+}
+
+/* 页眉样式 */
+header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+header h1 {
+    font-size: var(--font-size-xxl);
+    margin-bottom: var(--spacing-sm);
+    background: var(--gradient-header);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+header .subtitle {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* 游戏区域 */
+.game-area {
+    background: var(--color-surface-dark);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    border: 1px solid var(--color-border);
+}
+
+/* 分数板 */
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: var(--spacing-lg);
+    background: rgba(0, 0, 0, 0.2);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.score-item {
+    text-align: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    min-width: 120px;
+}
+
+.score-label {
+    display: block;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.score-value {
+    display: block;
+    font-size: var(--font-size-xl);
+    font-weight: bold;
+    color: var(--color-primary);
+    text-shadow: var(--shadow-glow-primary);
+    transition: all var(--transition-normal);
+}
+
+.score-value:hover {
+    transform: scale(1.05);
+}
+
+/* 游戏容器 */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+#game-canvas {
+    background-color: var(--color-background);
+    border-radius: var(--border-radius-sm);
+    border: 3px solid #30363d;
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-md);
+    transition: all var(--transition-normal);
+}
+
+#game-canvas:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+.controls-info {
+    background: var(--color-surface);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+.controls-info p {
+    margin: 8px 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.controls-info i {
+    color: var(--color-primary);
+    margin: 0 var(--spacing-xs);
+}
+
+/* 游戏控制按钮 */
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-sm);
+    border: none;
+    border-radius: var(--border-radius-circle);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    transition: all var(--transition-normal);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-width: 140px;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%, -50%);
+    transform-origin: 50% 50%;
+}
+
+.btn:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(20, 20);
+        opacity: 0;
+    }
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-glow-accent);
+}
+
+.btn-secondary {
+    background: var(--gradient-secondary);
+    color: white;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(254, 180, 123, 0.4);
+}
+
+.btn-danger {
+    background: var(--gradient-danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 75, 43, 0.4);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* 速度控制 */
+.speed-controls {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-left: var(--spacing-md);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-speed {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-xs);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-width: 80px;
+    justify-content: center;
+}
+
+.btn-speed:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-speed.active {
+    background: rgba(0, 255, 136, 0.2);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+/* 游戏说明 */
+.instructions, .game-info {
+    background: var(--color-surface-dark);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    border: 1px solid var(--color-border);
+}
+
+.instructions h2, .game-info h2 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.instructions ul, .game-info ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.instructions li, .game-info li {
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-xl);
+    position: relative;
+    line-height: 1.6;
+}
+
+.instructions li:before, .game-info li:before {
+    content: '•';
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+.instructions strong, .game-info strong {
+    color: var(--color-primary);
+}
+
+.game-info p {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-secondary);
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+footer i {
+    color: var(--color-secondary);
+    margin: 0 var(--spacing-xs);
+}
+
+.footer-links {
+    margin-top: var(--spacing-sm);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-normal);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+}
+
+.separator {
+    color: var(--color-text-secondary);
+    opacity: 0.5;
+}
+
+/* 浏览器警告 */
+.browser-warning {
+    background: #ff9800;
+    color: #000;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+    margin: var(--spacing-md) 0;
+    font-weight: bold;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    :root {
+        --font-size-xxl: 2rem;
+        --font-size-xl: 2rem;
+        --font-size-lg: 1.6rem;
+        --spacing-lg: 20px;
+    }
+
+    .container {
+        padding: var(--spacing-md);
+    }
+
+    header h1 {
+        font-size: var(--font-size-xxl);
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .score-board {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .score-item {
+        min-width: auto;
+        width: 100%;
+    }
+
+    #game-canvas {
+        width: 95%;
+        height: auto;
+        max-width: 400px;
+    }
+
+    .game-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .speed-controls {
+        margin-left: 0;
+        margin-top: var(--spacing-sm);
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .instructions li, .game-info li {
+        padding-left: var(--spacing-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --font-size-xxl: 1.7rem;
+        --font-size-lg: 1.4rem;
+    }
+
+    header h1 {
+        font-size: var(--font-size-xxl);
+    }
+
+    #game-canvas {
+        max-width: 350px;
+    }
+
+    .btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        min-width: auto;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+
+    .separator {
+        display: none;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .game-controls, .speed-controls, .controls-info {
+        display: none;
+    }
+
+    #game-canvas {
+        border: 1px solid #000;
+        box-shadow: none;
+    }
+
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .container {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+
+/* 加载动画 */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--color-primary);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 焦点样式 */
+:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* 减少运动偏好 */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .btn:hover {
+        transform: none !important;
+    }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+    :root {
+        --color-primary: #00ff00;
+        --color-secondary: #ff0000;
+        --color-text: #ffffff;
+        --color-text-secondary: #cccccc;
+    }
+
+    .btn {
+        border: 2px solid currentColor;
+    }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "snake-game",
+  "version": "1.0.0",
+  "description": "A classic Snake game built with HTML5 Canvas, ES6+ JavaScript and CSS3",
+  "main": "js/main.js",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "echo \"No tests specified\" && exit 0",
+    "deploy": "gh-pages -d ."
+  },
+  "keywords": [
+    "snake",
+    "game",
+    "html5",
+    "canvas",
+    "javascript",
+    "es6",
+    "css3"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/username/repository.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/repository/issues"
+  },
+  "homepage": "https://username.github.io/repository/",
+  "devDependencies": {
+    "gh-pages": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
